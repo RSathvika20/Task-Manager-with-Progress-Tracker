@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Task Manager with Progress Tracker</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <meta name="color-scheme" content="light dark" />
+    <meta
+      name="description"
+      content="A simple task manager with progress tracking, filters, and local storage."
+    />
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="brand">
+        <span class="logo" aria-hidden="true">✔</span>
+        <h1>Tasks</h1>
+      </div>
+      <div class="header-actions">
+        <button
+          id="themeToggle"
+          class="btn ghost"
+          aria-label="Toggle theme"
+          title="Toggle theme"
+        >
+          🌙
+        </button>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="panel" aria-labelledby="add-task-heading">
+        <div class="panel-header">
+          <h2 id="add-task-heading">Add / Edit Task</h2>
+        </div>
+        <form id="taskForm" class="task-form" autocomplete="off">
+          <input type="hidden" id="taskId" />
+          <div class="form-row">
+            <label for="title">Title</label>
+            <input
+              id="title"
+              name="title"
+              type="text"
+              placeholder="e.g., Submit project report"
+              required
+            />
+          </div>
+          <div class="form-row">
+            <label for="notes">Notes</label>
+            <textarea
+              id="notes"
+              name="notes"
+              rows="2"
+              placeholder="Optional details"
+            ></textarea>
+          </div>
+          <div class="form-grid">
+            <div class="form-row">
+              <label for="dueDate">Due date</label>
+              <input id="dueDate" name="dueDate" type="date" />
+            </div>
+            <div class="form-row">
+              <label for="priority">Priority</label>
+              <select id="priority" name="priority">
+                <option value="low">Low</option>
+                <option value="medium" selected>Medium</option>
+                <option value="high">High</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn primary" id="saveBtn">
+              Add Task
+            </button>
+            <button type="button" class="btn" id="resetBtn">Reset</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel" aria-labelledby="filters-heading">
+        <div class="panel-header">
+          <h2 id="filters-heading">Search & Filters</h2>
+        </div>
+        <div class="filters">
+          <div class="form-row">
+            <label for="search">Search</label>
+            <input
+              id="search"
+              type="search"
+              placeholder="Search title or notes"
+            />
+          </div>
+          <div class="filters-grid">
+            <div class="form-row">
+              <label for="statusFilter">Status</label>
+              <select id="statusFilter">
+                <option value="all" selected>All</option>
+                <option value="active">Active</option>
+                <option value="completed">Completed</option>
+              </select>
+            </div>
+            <div class="form-row">
+              <label for="priorityFilter">Priority</label>
+              <select id="priorityFilter">
+                <option value="all" selected>All</option>
+                <option value="high">High</option>
+                <option value="medium">Medium</option>
+                <option value="low">Low</option>
+              </select>
+            </div>
+            <div class="form-row">
+              <label for="dueFilter">Due</label>
+              <select id="dueFilter">
+                <option value="all" selected>All</option>
+                <option value="today">Due Today</option>
+                <option value="overdue">Overdue</option>
+                <option value="upcoming">Upcoming</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="progress-heading">
+        <div class="panel-header">
+          <h2 id="progress-heading">Progress</h2>
+        </div>
+        <div class="progress-wrapper">
+          <div class="progress-item">
+            <div class="progress-label">
+              <span>Overall</span>
+              <span id="overallPct" class="progress-value">0%</span>
+            </div>
+            <div class="progress-bar" aria-label="Overall completion">
+              <div
+                id="overallBar"
+                class="progress-fill"
+                style="width: 0%"
+                aria-hidden="true"
+              ></div>
+            </div>
+          </div>
+          <div class="progress-item">
+            <div class="progress-label">
+              <span>Today</span>
+              <span id="todayPct" class="progress-value">0%</span>
+            </div>
+            <div class="progress-bar" aria-label="Today completion">
+              <div
+                id="todayBar"
+                class="progress-fill alt"
+                style="width: 0%"
+                aria-hidden="true"
+              ></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="tasks-heading">
+        <div class="panel-header">
+          <h2 id="tasks-heading">Tasks</h2>
+          <div class="panel-actions">
+            <button
+              id="clearCompleted"
+              class="btn ghost"
+              title="Clear completed tasks"
+            >
+              Clear Completed
+            </button>
+          </div>
+        </div>
+        <ul id="taskList" class="task-list" aria-live="polite"></ul>
+        <p id="emptyState" class="empty-state" hidden>
+          No tasks yet. Add your first task above.
+        </p>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <p>Local, private, and offline. Your tasks are saved in your browser.</p>
+    </footer>
+
+    <script src="script.js" defer></script>
+  </body>
+</html>
